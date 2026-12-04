@@ -1,6 +1,6 @@
 # GPT Image 2 / 2.5 / 2.6 模型选择
 
-核对日期：2026-12-03。默认模型为 `gpt-image-2.6-flare`，同时支持 `gpt-image-2.6-sunburst`。以下 ID 已在 SuperToken 的实时 `GET /v1/models` 中确认：`gpt-image-2`、`gpt-image-2.5-flare`、`gpt-image-2.5-sunburst`、`gpt-image-2.6-flare`、`gpt-image-2.6-sunburst`。Skill 名称继续使用 `supertoken-gpt-image-2`，原安装和升级命令保持有效。
+核对日期：2026-12-03。新任务一律优先使用 2.6 系列：默认模型为 `gpt-image-2.6-flare`，质量优先时选 `gpt-image-2.6-sunburst`；两者的 `-count` 配对变体同样受支持。2.0 / 2.5 仅作为兼容入口保留，用于复现既有流程，不再作为新任务默认，升级后仍可显式指定。以下 ID 已在 SuperToken 的实时 `GET /v1/models` 中确认：`gpt-image-2`、`gpt-image-2.5-flare`、`gpt-image-2.5-sunburst`、`gpt-image-2.6-flare`、`gpt-image-2.6-sunburst` 及各自的 `-count` 配对变体。Skill 名称继续使用 `supertoken-gpt-image-2`，原安装和升级命令保持有效。
 
 ## 选择依据
 
