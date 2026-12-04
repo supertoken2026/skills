@@ -140,6 +140,38 @@ class VideoTransportTests(unittest.TestCase):
             client.close()
             server.close()
 
+    def test_deadline_bounded_read_timeout_is_reported_as_deadline_when_clock_lags(self):
+        # Windows timers can fire a few milliseconds before the deadline.
+        # The read timeout is still deadline-bounded, so it must be reported
+        # as a deadline expiry rather than a plain read error.
+        class FakeSocket:
+            def settimeout(self, value):
+                self.timeout = value
+
+            def gettimeout(self):
+                return getattr(self, "timeout", None)
+
+        class FakeResponse:
+            def read(self, _size):
+                raise socket.timeout("timed out")
+
+        response = FakeResponse()
+        response.fp = type("FakeFp", (), {
+            "raw": type("FakeRaw", (), {"_sock": FakeSocket()})(),
+        })()
+
+        with self.assertRaises(api.ApiResponseError) as captured:
+            api._read_limited(
+                response,
+                100,
+                "test body",
+                deadline=0.05,
+                deadline_message="task wait timeout exceeded",
+                monotonic=lambda: 0.0,
+            )
+
+        self.assertTrue(getattr(captured.exception, "deadline_exceeded", False))
+
     def test_request_json_interrupts_a_blocked_open_at_the_absolute_deadline(self):
         opened = threading.Event()
         release = threading.Event()

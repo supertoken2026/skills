@@ -270,21 +270,32 @@ def validate_public_url(url, label="URL") -> str:
 
 
 def _set_read_timeout(stream, deadline, deadline_message, monotonic, label):
+    """Set the socket read timeout and report whether the deadline drives it.
+
+    Returns True when the timeout was derived from the deadline itself. Callers
+    use that flag instead of re-comparing clocks: platform timers (notably on
+    Windows) can fire a few milliseconds early, which would otherwise turn a
+    genuine deadline expiry into a plain read error.
+    """
     if deadline is None:
-        return
+        return False
     remaining = deadline - monotonic()
     if remaining <= 0:
         raise _deadline_error(deadline_message)
     active_socket = getattr(getattr(getattr(stream, "fp", None), "raw", None), "_sock", None)
     settimeout = getattr(active_socket, "settimeout", None)
     if not callable(settimeout):
-        return
+        return False
     gettimeout = getattr(active_socket, "gettimeout", None)
     try:
         existing_timeout = gettimeout() if callable(gettimeout) else None
+        deadline_bounded = True
         if existing_timeout is not None:
-            remaining = min(remaining, existing_timeout)
+            if existing_timeout < remaining:
+                remaining = existing_timeout
+                deadline_bounded = False
         settimeout(remaining)
+        return deadline_bounded
     except (OSError, TypeError, ValueError) as exc:
         raise ApiResponseError(f"could not read {label}") from exc
 
@@ -370,11 +381,14 @@ def _read_limited(
     while True:
         if deadline is not None and clock() >= deadline:
             raise _deadline_error(deadline_message)
+        deadline_bounded = False
         try:
-            _set_read_timeout(stream, deadline, deadline_message, clock, label)
+            deadline_bounded = _set_read_timeout(
+                stream, deadline, deadline_message, clock, label
+            )
             chunk = stream.read(min(CHUNK_SIZE, limit - total + 1))
         except socket.timeout as exc:
-            if deadline is not None and clock() >= deadline:
+            if deadline is not None and (deadline_bounded or clock() >= deadline):
                 raise _deadline_error(deadline_message) from exc
             raise ApiResponseError(f"could not read {label}") from exc
         except (OSError, TypeError, ValueError, http.client.HTTPException) as exc:
@@ -648,11 +662,14 @@ def _copy_download(
     while True:
         if deadline is not None and monotonic() >= deadline:
             raise _deadline_error(deadline_message)
+        deadline_bounded = False
         try:
-            _set_read_timeout(response, deadline, deadline_message, monotonic, "video download")
+            deadline_bounded = _set_read_timeout(
+                response, deadline, deadline_message, monotonic, "video download"
+            )
             chunk = response.read(min(CHUNK_SIZE, MAX_MEDIA_BYTES - total + 1))
         except socket.timeout as exc:
-            if deadline is not None and monotonic() >= deadline:
+            if deadline is not None and (deadline_bounded or monotonic() >= deadline):
                 raise _deadline_error(deadline_message) from exc
             raise ApiResponseError("could not read video download") from exc
         except (OSError, TypeError, ValueError, http.client.HTTPException) as exc:
