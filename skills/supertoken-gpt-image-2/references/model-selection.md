@@ -20,8 +20,22 @@ OpenAI 将 2.6 Flare 定位为最新的快速生成模型，将 2.6 Sunburst 定
 - 上游文档提到 complexity setting、markup-guided edits、SVG output 与 animated GIF output；这些能力不等于当前 SuperToken 渠道已经支持，未经实时文档或实际响应确认前不要作为默认参数发送。
 - 已验证的质量档位是 `low`、`medium`、`high`、`xhigh`、`max`、`auto`。这些不等于所有 SuperToken 渠道都支持；先使用已验证参数，额外档位按渠道文档与实际响应确认。
 - 上游计费、速度百分比和参数范围不直接当作 SuperToken 的价格、时延承诺或完整兼容性结论。
-- `gpt-image-2-count`、`adobe-gpt-image-2.6-flare-count`、`adobe-gpt-image-2.6-sunburst-count` 等 `-count` 名称保留兼容入口，仅在用户指定且实时列表存在时调用。它们不计入上面的主要型号。
+- 每个主要模型都有配对的 `-count` 变体，详见下方「`-count` 配对变体」。它们保留兼容入口，仅在用户指定且实时列表存在时调用，不计入上面的主要型号。
 - 生成与编辑 POST 不自动重试。请求失败或超时后先确认结果，避免重复提交和重复计费。
+
+## `-count` 配对变体
+
+实时列表确认：每个主要图片模型都有一个配对的 `-count` 变体，规则仍然存在；但命名不完全对称——2.0 是同名加后缀，2.5 / 2.6 的 count 变体带 `adobe-` 前缀。
+
+| 主模型 | 配对 `-count` 变体 | 命名 |
+| --- | --- | --- |
+| `gpt-image-2` | `gpt-image-2-count` | 同名加后缀 |
+| `gpt-image-2.5-flare` | `adobe-gpt-image-2.5-flare-count` | 带 `adobe-` 前缀 |
+| `gpt-image-2.5-sunburst` | `adobe-gpt-image-2.5-sunburst-count` | 带 `adobe-` 前缀 |
+| `gpt-image-2.6-flare` | `adobe-gpt-image-2.6-flare-count` | 带 `adobe-` 前缀 |
+| `gpt-image-2.6-sunburst` | `adobe-gpt-image-2.6-sunburst-count` | 带 `adobe-` 前缀 |
+
+这些变体与同步端点 `POST /v1/images/generations`、`POST /v1/images/edits` 共用同一套参数（`n`、`size`、`quality`、`output_format`）。当前 CLI 只对 `gpt-image-2-count` 强制 `--n 1`；其他 `-count` 变体的多图限制以实际渠道响应为准，不要仅从名称推断。不要从主模型的尺寸规则推断 `-count` 变体的画幅范围。
 
 ## 资料来源
 

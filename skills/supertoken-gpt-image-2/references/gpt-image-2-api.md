@@ -52,7 +52,7 @@
 | 创建异步任务 | `POST /v1/image/tasks` | JSON 或 multipart | `SUPERTOKEN_API_KEY` |
 | 查询异步任务 | `GET /v1/image/tasks/{task_id}` | 无请求体 | `SUPERTOKEN_RESOURCE_API_KEY` |
 
-`models` 默认只输出 ID 中包含 `gpt-image-2` 的模型，包含 2.0、两个 2.5 和两个 2.6 型号；传 `--all` 才输出全部模型。默认模型是 `gpt-image-2.6-flare`；画质与精细编辑优先时选 `gpt-image-2.6-sunburst`；需要 2.0 时显式选 `gpt-image-2`。旧 `-count` 或 Adobe 别名仅在用户指定且模型列表确认可用时使用。[模型选择说明](model-selection.md) 包含场景、资料来源与渠道边界。
+`models` 默认只输出 ID 中包含 `gpt-image-2` 的模型，包含 2.0、两个 2.5 和两个 2.6 型号；传 `--all` 才输出全部模型。默认模型是 `gpt-image-2.6-flare`；画质与精细编辑优先时选 `gpt-image-2.6-sunburst`；需要 2.0 时显式选 `gpt-image-2`。`-count` 别名仅在用户指定且模型列表确认可用时使用；每个主要模型都有配对变体，2.5 / 2.6 的变体带 `adobe-` 前缀。[模型选择说明](model-selection.md) 包含配对表、场景、资料来源与渠道边界。
 
 ## 同步字段
 
@@ -257,7 +257,7 @@ The two keys are read and stored separately. The CLI trims surrounding key white
 | Create async task | `POST /v1/image/tasks` | JSON or multipart | `SUPERTOKEN_API_KEY` |
 | Query async task | `GET /v1/image/tasks/{task_id}` | No body | `SUPERTOKEN_RESOURCE_API_KEY` |
 
-`models` returns IDs containing `gpt-image-2`, including 2.0, both 2.5 variants, and both 2.6 variants; use `--all` for the complete list. The default is `gpt-image-2.6-flare`. Choose `gpt-image-2.6-sunburst` for quality and precise editing, or explicitly select `gpt-image-2` for 2.0. Legacy `-count` and Adobe aliases require a user choice and confirmed access. See [model selection](model-selection.md) for use cases, sources, and channel limits.
+`models` returns IDs containing `gpt-image-2`, including 2.0, both 2.5 variants, and both 2.6 variants; use `--all` for the complete list. The default is `gpt-image-2.6-flare`. Choose `gpt-image-2.6-sunburst` for quality and precise editing, or explicitly select `gpt-image-2` for 2.0. `-count` aliases require a user choice and confirmed access; every primary model has a paired variant, with 2.5 / 2.6 variants prefixed by `adobe-`. See [model selection](model-selection.md) for the pairing table, use cases, sources, and channel limits.
 
 ### Synchronous fields
 
