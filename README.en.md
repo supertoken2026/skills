@@ -55,15 +55,15 @@ SuperToken Agent Skills provides GPT Image 2 / 2.5 image generation and editing,
 
 | Model | Use case |
 | --- | --- |
-| `gpt-image-2.5-flare` (default) | Everyday images, drafts, and fast iteration |
-| `gpt-image-2.5-sunburst` | Product visuals, detailed materials, and precise edits where quality matters more than latency |
+| `gpt-image-2.6-flare` (default) | Everyday images, drafts, and fast iteration |
+| `gpt-image-2.6-sunburst` | Product visuals, detailed materials, and precise edits where quality matters more than latency |
 | `gpt-image-2` | Existing 2.0 workflows or an explicit request for the earlier model |
 
 Pass `--model` to switch. For a Sunburst final image:
 
 ```bash
 python3 scripts/supertoken_image.py generate \
-  --model gpt-image-2.5-sunburst --quality high \
+  --model gpt-image-2.6-sunburst --quality high \
   --prompt "Product photograph of a blue ceramic teapot, detailed glaze and linen texture" \
   --output ./product.png
 ```
@@ -158,7 +158,7 @@ Video uses `SUPERTOKEN_API_KEY` (model Token, `sk-...`) for model discovery and 
 
 - Video `SUPERTOKEN_API_KEY` is the model Token (`sk-...`) for model listing and task creation.
 - Video `SUPERTOKEN_RESOURCE_API_KEY` is the resource Key (`ak_...`) for local media uploads, task queries, waits, and protected result downloads.
-- Image generation defaults to `gpt-image-2.5-flare`; legacy `gpt-image-2-count` and Adobe aliases require confirmed account access and an explicit choice.
+- Image generation defaults to `gpt-image-2.6-flare`; legacy `gpt-image-2-count` and Adobe aliases require confirmed account access and an explicit choice.
 - Creation POST requests do not retry automatically. Webhook receiving and asynchronous Base64 editing are unsupported.
 
 Before using video `task` or `wait`, enter the resource Key without echoing it in Bash or zsh:

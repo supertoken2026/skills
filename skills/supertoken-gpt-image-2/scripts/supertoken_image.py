@@ -61,7 +61,7 @@ def add_image_options(parser, include_images=False):
     parser.add_argument("--base-url")
     parser.add_argument(
         "--model",
-        help=f"模型 ID；默认 {DEFAULT_MODEL}。可选 gpt-image-2 或 gpt-image-2.5-sunburst。",
+        help=f"模型 ID；默认 {DEFAULT_MODEL}。可选 gpt-image-2.6-sunburst、gpt-image-2.5-flare、gpt-image-2.5-sunburst 或 gpt-image-2。",
     )
     parser.add_argument("--n", dest="count", type=int, default=1)
     parser.add_argument("--size", default="1024x1024")
