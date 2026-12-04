@@ -23,14 +23,15 @@ macOS 和 Linux 使用 `python3`，Windows 使用 `py -3`。先定位此 `SKILL.
 - `SUPERTOKEN_API_KEY` 保存模型 API Token（`sk-...`），用于 `models`、同步请求和异步创建。
 - `SUPERTOKEN_RESOURCE_API_KEY` 保存资源 API Key（`ak_...`），只用于 `task`、`wait` 和异步轮询。两种 Key 不能混用。
 - 本版不读取 Webhook Key，也不运行 Webhook 接收服务。
-- 默认模型是 `gpt-image-2.6-flare`。首次调用先用 `models` 确认当前 Token 权限，用户指定的模型优先。
+- 默认模型是 `gpt-image-2.6-flare`，新任务一律优先使用 2.6 系列。2.0 / 2.5 仅作为兼容入口保留，用于复现既有流程，不再作为新任务默认。首次调用先用 `models` 确认当前 Token 权限，用户显式指定的模型优先。
 
 | 模型 ID | 选择场景 |
 | --- | --- |
 | `gpt-image-2.6-flare` | 默认；速度优先的日常配图、草稿和多轮方案迭代 |
 | `gpt-image-2.6-sunburst` | 质量优先的产品主图、复杂材质、精细局部编辑；接受更长等待时间 |
+| `adobe-gpt-image-2.6-flare-count` / `adobe-gpt-image-2.6-sunburst-count` | 2.6 系列的 `-count` 配对变体，与主模型同样受支持；仅在用户指定且 `models` 确认可用时使用，画幅与多图限制以实际渠道为准 |
 | `gpt-image-2.5-flare` / `gpt-image-2.5-sunburst` | 兼容入口：复现已有流程或对照 2.5 结果，需显式指定 |
-| `gpt-image-2` | 用户指定 2.0、复现已有流程或对照旧版结果 |
+| `gpt-image-2` / `gpt-image-2-count` | 兼容入口：用户指定 2.0、复现已有流程或对照旧版结果 |
 
 需要最高画质、严格保留细节或交付成品时，说明选择 Sunburst 并显式传 `--model gpt-image-2.6-sunburst`。模型选择与 `--quality` 是两个独立设置；快速试图可用默认 `low`，正式成品可显式选 `--quality high`。尊重用户的模型和质量设置，不因错误自动切换模型或重发 POST。
 
@@ -154,14 +155,15 @@ Use `python3` on macOS and Linux or `py -3` on Windows. Resolve the directory co
 - `SUPERTOKEN_API_KEY` holds the model API Token (`sk-...`) for `models`, synchronous requests, and asynchronous creation.
 - `SUPERTOKEN_RESOURCE_API_KEY` holds the resource API Key (`ak_...`) only for `task`, `wait`, and polling. Do not swap the two keys.
 - This version does not read a Webhook Key or run a Webhook receiver.
-- The default is `gpt-image-2.6-flare`. Check account access with `models` before the first call; honor an explicit model choice.
+- The default is `gpt-image-2.6-flare`; new tasks should always prefer the 2.6 family. 2.0 / 2.5 remain compatibility entries for reproducing existing workflows and are no longer defaults. Check account access with `models` before the first call; honor an explicit model choice.
 
 | Model ID | Use case |
 | --- | --- |
 | `gpt-image-2.6-flare` | Default for everyday images, drafts, and fast iteration |
 | `gpt-image-2.6-sunburst` | Quality-first product visuals, detailed materials, and precise edits when a longer wait is acceptable |
+| `adobe-gpt-image-2.6-flare-count` / `adobe-gpt-image-2.6-sunburst-count` | Paired `-count` variants of the 2.6 family, supported on the same endpoints; use only when explicitly selected and confirmed by `models`. Size and multi-image limits follow the actual channel. |
 | `gpt-image-2.5-flare` / `gpt-image-2.5-sunburst` | Compatibility entries for existing workflows or 2.5 comparisons; select explicitly |
-| `gpt-image-2` | Explicit 2.0 requests, established workflows, or comparison with previous results |
+| `gpt-image-2` / `gpt-image-2-count` | Compatibility entries for explicit 2.0 requests, established workflows, or comparison with previous results |
 
 For highest-quality output, detail preservation, or final artwork, state the Sunburst choice and pass `--model gpt-image-2.6-sunburst`. Model and `--quality` are separate controls: use the default `low` for quick trials or explicitly choose `--quality high` for final work. Honor user settings; errors do not authorize automatic model switching or POST resubmission.
 
