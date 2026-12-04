@@ -34,7 +34,7 @@ class SupertokenConfigTests(unittest.TestCase):
             {
                 "version": 2,
                 "base_url": "https://api.supertoken.cc",
-                "model": "gpt-image-2.5-flare",
+                "model": "gpt-image-2.6-flare",
             },
         )
 
@@ -770,7 +770,7 @@ class SupertokenSetupTests(unittest.TestCase):
             stdout.getvalue(),
             "配置已保存到：/portable/config.json\n"
             "模型 API Key 已保存到：macos-keychain\n"
-            "默认模型：gpt-image-2.5-flare\n",
+            "默认模型：gpt-image-2.6-flare\n",
         )
         self.assertEqual(stderr.getvalue(), "")
         self.assertNotIn("test-key", stdout.getvalue())
