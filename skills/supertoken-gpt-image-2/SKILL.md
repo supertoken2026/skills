@@ -35,6 +35,8 @@ macOS 和 Linux 使用 `python3`，Windows 使用 `py -3`。先定位此 `SKILL.
 
 需要最高画质、严格保留细节或交付成品时，说明选择 Sunburst 并显式传 `--model gpt-image-2.6-sunburst`。模型选择与 `--quality` 是两个独立设置；快速试图可用默认 `low`，正式成品可显式选 `--quality high`。尊重用户的模型和质量设置，不因错误自动切换模型或重发 POST。
 
+**裸版本名不存在**：不要调用 `gpt-image-2.6`、`gpt-image-2.5` 这类不带变体后缀的名字。该渠道不开放裸版本名，调用会返回 `model_not_found`；CLI 会在发请求前直接拒绝并提示有效 ID。所有调用必须使用完整变体名，例如 `gpt-image-2.6-flare` 或 `gpt-image-2.6-sunburst`；不确定时先运行 `models`。
+
 每个主要模型都有配对的 `-count` 变体，规则仍存在，但命名不完全对称：`gpt-image-2` 对应 `gpt-image-2-count`，2.5 / 2.6 的 Flare 与 Sunburst 对应带 `adobe-` 前缀的 `-count` 变体（如 `adobe-gpt-image-2.6-flare-count`）。配对表见 [模型选择说明](references/model-selection.md)。这些变体仅在用户指定且 `models` 确认可用时使用。多图、编辑及异步任务的支持以当前渠道为准，不从模型列表推断所有参数都兼容；当前 CLI 只对 `gpt-image-2-count` 强制 `--n 1`，其他 `-count` 变体的多图限制以实际响应为准。
 
 安全配置模型 Token：
@@ -166,6 +168,8 @@ Use `python3` on macOS and Linux or `py -3` on Windows. Resolve the directory co
 | `gpt-image-2` / `gpt-image-2-count` | Compatibility entries for explicit 2.0 requests, established workflows, or comparison with previous results |
 
 For highest-quality output, detail preservation, or final artwork, state the Sunburst choice and pass `--model gpt-image-2.6-sunburst`. Model and `--quality` are separate controls: use the default `low` for quick trials or explicitly choose `--quality high` for final work. Honor user settings; errors do not authorize automatic model switching or POST resubmission.
+
+**Bare version names do not exist**: never call `gpt-image-2.6` or `gpt-image-2.5` without a variant suffix. The channel does not expose bare version names and returns `model_not_found`; the CLI rejects them before any request and prints valid IDs. Always use a complete variant such as `gpt-image-2.6-flare` or `gpt-image-2.6-sunburst`, and run `models` when unsure.
 
 Every primary image model has a paired `-count` variant, but the naming is not fully symmetric: `gpt-image-2` pairs with `gpt-image-2-count`, while 2.5 / 2.6 Flare and Sunburst pair with `adobe-` prefixed `-count` variants such as `adobe-gpt-image-2.6-flare-count`. See [model selection](references/model-selection.md) for the pairing table. These variants require an explicit user choice and confirmed account access. Multi-image, editing, and async support depend on the channel; listing a model does not prove every parameter is supported. The CLI enforces `--n 1` only for `gpt-image-2-count`; other `-count` variants follow their actual channel response.
 

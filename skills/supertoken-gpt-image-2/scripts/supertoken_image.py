@@ -204,6 +204,23 @@ def validate_mode_args(args):
             raise api.ApiUsageError("--metadata-json 必须是 JSON 对象。")
 
 
+BARE_VERSION_MODEL = re.compile(r"^gpt-image-2\.\d+(?:\.\d+)?(?:-count)?$")
+
+
+def validate_model_id(model):
+    """Reject bare version names such as gpt-image-2.6.
+
+    The channel does not expose a bare gpt-image-2.6 model; only the full
+    variant IDs (for example gpt-image-2.6-flare) are callable.
+    """
+    if isinstance(model, str) and BARE_VERSION_MODEL.match(model.strip()):
+        raise api.ApiUsageError(
+            f"{model} 不是有效的模型 ID：该渠道不开放裸版本名，调用会返回 model_not_found。"
+            "请使用完整变体，例如 gpt-image-2.6-flare 或 gpt-image-2.6-sunburst；"
+            "先运行 models 查询当前账号可用的完整 ID。"
+        )
+
+
 def parse_value(value):
     try:
         return json.loads(value)
@@ -246,6 +263,7 @@ def build_generation_payload(args):
     if args.background:
         payload["background"] = args.background
     merge_extra_params(payload, args)
+    validate_model_id(payload["model"])
     return payload
 
 
@@ -273,12 +291,14 @@ def _add_async_task_fields(payload, args):
 
 
 def build_async_generation_payload(args):
-    return _add_async_task_fields({
+    payload = _add_async_task_fields({
         "model": args.model or DEFAULT_MODEL,
         "operation": "generation",
         "input": {"prompt": args.prompt},
         "output": _async_output(args),
     }, args)
+    validate_model_id(payload["model"])
+    return payload
 
 
 @dataclass(frozen=True)
@@ -391,6 +411,7 @@ def build_edit_payload(args):
     if args.background:
         payload["background"] = args.background
     merge_extra_params(payload, args)
+    validate_model_id(payload["model"])
     return payload
 
 
@@ -401,12 +422,14 @@ def build_async_url_edit_payload(args, inputs):
     }
     if inputs.mask:
         input_value["mask"] = {"url": inputs.mask}
-    return _add_async_task_fields({
+    payload = _add_async_task_fields({
         "model": args.model or DEFAULT_MODEL,
         "operation": "edit",
         "input": input_value,
         "output": _async_output(args),
     }, args)
+    validate_model_id(payload["model"])
+    return payload
 
 
 def write_raw_diagnostic(path, body, *secrets):
@@ -837,6 +860,7 @@ def poll_task(
 
 
 def _multipart_async_edit(args, inputs):
+    validate_model_id(args.model)
     fields = [
         ("model", args.model or DEFAULT_MODEL),
         ("operation", "edit"),
@@ -1053,6 +1077,7 @@ def main(argv=None, legacy_output=False):
     ]
     try:
         validate_mode_args(args)
+        validate_model_id(getattr(args, "model", None))
         if args.command == "models":
             _current, base_url, api_key = resolve_runtime(args)
             active_secrets.append(api_key)
