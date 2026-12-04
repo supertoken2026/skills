@@ -214,6 +214,7 @@ Base64 输入使用对象数组：
 | `409` | 说明同一 `Idempotency-Key` 对应了不同请求 |
 | `413` | 说明单文件或 multipart 总量超限 |
 | `429` | 提示请求频率或额度受限；POST 不重试 |
+| `503 model_not_found` | 模型 ID 不存在，常见原因是使用了裸版本名（如 `gpt-image-2.6`）；改用完整变体 `gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`，先运行 `models` |
 | `502` / `503` | 输出脱敏后的服务端请求 ID；POST 不重试，任务查询 GET 按上节有限重试 |
 | 其他 `5xx` | 作为临时服务错误报告并输出脱敏后的请求 ID；不扩大 GET 重试范围 |
 | 非 JSON | 输出最多 1000 字符的脱敏诊断 |
@@ -419,6 +420,7 @@ The legacy `generate_image.py` accepts only the v0.1 options and retains its 180
 | `409` | Explain that one `Idempotency-Key` was used for different requests |
 | `413` | Report the single-file or multipart total limit |
 | `429` | Report rate or credit limits; never retry a POST |
+| `503 model_not_found` | The model ID does not exist, often because a bare version name such as `gpt-image-2.6` was used; switch to a full variant (`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`) and run `models` first |
 | `502` / `503` | Print a sanitized server request ID; do not retry POST, and apply bounded retries only to task-query GET |
 | Other `5xx` | Report a temporary service error with a sanitized request ID without broadening GET retries |
 | Non-JSON | Print up to 1000 characters of redacted diagnostics |

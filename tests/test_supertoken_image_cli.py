@@ -451,6 +451,37 @@ class SyncGenerationTests(unittest.TestCase):
         self.assertIn("--n", stderr)
         request_json.assert_not_called()
 
+    def test_bare_version_model_is_rejected_before_request(self):
+        environment = {config.API_KEY_ENV: "test-key"}
+        for model in ("gpt-image-2.6", "gpt-image-2.5", "gpt-image-2.6-count"):
+            with self.subTest(model=model), patch.object(
+                cli.api, "request_json"
+            ) as request_json:
+                code, _stdout, stderr = run_cli(
+                    [
+                        "generate", "--prompt", "cat", "--model", model,
+                        "--output", "cat.png",
+                    ],
+                    environment,
+                )
+
+                self.assertEqual(code, 2)
+                self.assertIn("model_not_found", stderr)
+                self.assertIn("gpt-image-2.6-flare", stderr)
+                request_json.assert_not_called()
+
+    def test_bare_version_model_is_rejected_for_async_requests(self):
+        environment = {config.API_KEY_ENV: "test-key"}
+        with patch.object(cli.api, "request_json") as request_json:
+            code, _stdout, stderr = run_cli(
+                ["generate", "--prompt", "cat", "--model", "gpt-image-2.6", "--async"],
+                environment,
+            )
+
+        self.assertEqual(code, 2)
+        self.assertIn("model_not_found", stderr)
+        request_json.assert_not_called()
+
     def test_raw_diagnostic_redacts_explicit_and_recognized_keys_atomically(self):
         explicit = "explicit-secret"
         encoded = base64.b64encode(PNG_BYTES).decode("ascii")

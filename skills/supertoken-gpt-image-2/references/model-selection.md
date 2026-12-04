@@ -1,6 +1,8 @@
 # GPT Image 2 / 2.5 / 2.6 模型选择
 
-核对日期：2026-12-03。新任务一律优先使用 2.6 系列：默认模型为 `gpt-image-2.6-flare`，质量优先时选 `gpt-image-2.6-sunburst`；两者的 `-count` 配对变体同样受支持。2.0 / 2.5 仅作为兼容入口保留，用于复现既有流程，不再作为新任务默认，升级后仍可显式指定。以下 ID 已在 SuperToken 的实时 `GET /v1/models` 中确认：`gpt-image-2`、`gpt-image-2.5-flare`、`gpt-image-2.5-sunburst`、`gpt-image-2.6-flare`、`gpt-image-2.6-sunburst` 及各自的 `-count` 配对变体。Skill 名称继续使用 `supertoken-gpt-image-2`，原安装和升级命令保持有效。
+核对日期：2026-12-03。新任务一律优先使用 2.6 系列：默认模型为 `gpt-image-2.6-flare`，质量优先时选 `gpt-image-2.6-sunburst`；两者的 `-count` 配对变体同样受支持。
+
+> **不要使用裸版本名。** `gpt-image-2.6` 与 `gpt-image-2.5` 不是有效模型 ID，该渠道不开放裸版本名，调用会返回 `model_not_found`。必须使用带变体后缀的完整 ID；CLI 会在发请求前拒绝裸名。2.0 / 2.5 仅作为兼容入口保留，用于复现既有流程，不再作为新任务默认，升级后仍可显式指定。以下 ID 已在 SuperToken 的实时 `GET /v1/models` 中确认：`gpt-image-2`、`gpt-image-2.5-flare`、`gpt-image-2.5-sunburst`、`gpt-image-2.6-flare`、`gpt-image-2.6-sunburst` 及各自的 `-count` 配对变体。Skill 名称继续使用 `supertoken-gpt-image-2`，原安装和升级命令保持有效。
 
 ## 选择依据
 
@@ -46,6 +48,8 @@ OpenAI 将 2.6 Flare 定位为最新的快速生成模型，将 2.6 Sunburst 定
 - [SuperToken 图片 API](https://docs.supertoken.cc/api/image/) 与 [GPT Image 概览](https://docs.supertoken.cc/api/gpt-image-2-new)：端点、鉴权及“模型以实际列表为准”的约定。核对时静态页面尚未列出 2.6，因此模型 ID 使用实时查询结果。
 
 ## English
+
+Never use a bare version name: `gpt-image-2.6` and `gpt-image-2.5` are not valid model IDs, and the channel returns `model_not_found`. Always pass a complete variant ID; the CLI rejects bare names before sending a request.
 
 Use `gpt-image-2.6-flare` by default for everyday images and quick iteration. Choose `gpt-image-2.6-sunburst` for precision edits, detailed product artwork, or final assets where a longer wait is acceptable. Keep 2.5 and 2.0 available for existing workflows and result comparison. These are routing recommendations based on the model pages above, not a guarantee for every image.
 
